@@ -38,8 +38,18 @@ export const selectUserLinkSchema = createSelectSchema(userLinks);
 export type InsertUserLink = z.infer<typeof insertUserLinkSchema>;
 export type SelectUserLink = z.infer<typeof selectUserLinkSchema>;
 
-export const insertApplicationSchema = createInsertSchema(applications);
-export const selectApplicationSchema = createSelectSchema(applications);
+// Use Zod 4 enum inference while keeping Drizzle's column nullability and defaults.
+const applicationEnumSchemas = {
+  status: () => ApplicationStatusSchema,
+  workArrangement: () => WorkArrangementSchema,
+  salaryPeriod: () => SalaryPeriodSchema,
+};
+export const insertApplicationSchema = createInsertSchema(applications, {
+  status: ApplicationStatusSchema.optional(),
+  workArrangement: WorkArrangementSchema.nullish(),
+  salaryPeriod: SalaryPeriodSchema.nullish(),
+});
+export const selectApplicationSchema = createSelectSchema(applications, applicationEnumSchemas);
 export type InsertApplication = z.infer<typeof insertApplicationSchema>;
 export type SelectApplication = z.infer<typeof selectApplicationSchema>;
 
@@ -58,8 +68,17 @@ export const selectApplicationAnalysisSchema = createSelectSchema(applicationAna
 export type InsertApplicationAnalysis = z.infer<typeof insertApplicationAnalysisSchema>;
 export type SelectApplicationAnalysis = z.infer<typeof selectApplicationAnalysisSchema>;
 
-export const insertApplicationActivitySchema = createInsertSchema(applicationActivity);
-export const selectApplicationActivitySchema = createSelectSchema(applicationActivity);
+const activityEnumSchemas = {
+  eventType: () => ApplicationActivityEventSchema,
+  previousStatus: () => ApplicationStatusSchema,
+  nextStatus: () => ApplicationStatusSchema,
+};
+export const insertApplicationActivitySchema = createInsertSchema(applicationActivity, {
+  eventType: ApplicationActivityEventSchema,
+  previousStatus: ApplicationStatusSchema.nullish(),
+  nextStatus: ApplicationStatusSchema.nullish(),
+});
+export const selectApplicationActivitySchema = createSelectSchema(applicationActivity, activityEnumSchemas);
 export type InsertApplicationActivity = z.infer<typeof insertApplicationActivitySchema>;
 export type SelectApplicationActivity = z.infer<typeof selectApplicationActivitySchema>;
 

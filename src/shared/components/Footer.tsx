@@ -1,6 +1,10 @@
+import { useState } from 'react';
+
 import { Logo } from '@/shared/components/Logo';
 
 function Footer() {
+  const [year] = useState(() => new Date().getFullYear());
+
   return (
     <footer className="border-t border-border/40 bg-background">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
@@ -11,7 +15,7 @@ function Footer() {
             search.
           </p>
           <p className="pt-2 font-heading text-sm leading-normal text-muted-foreground/80">
-            © <span suppressHydrationWarning>{new Date().getFullYear()}</span> JobApp. All rights reserved.
+            © <span suppressHydrationWarning>{year}</span> JobApp. All rights reserved.
           </p>
         </div>
       </div>

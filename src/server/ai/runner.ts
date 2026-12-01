@@ -1,6 +1,5 @@
 import type { GenerateContentParameters } from '@google/genai';
-
-import { z } from 'zod';
+import type { ZodType } from 'zod';
 
 import { getGoogleGenAI } from '@/server/ai/client';
 import { error, success, type Result } from '@/shared/lib/result';
@@ -10,7 +9,7 @@ interface StructuredPromptOptions<T> {
   model: string;
   contents: GenerateContentParameters['contents'];
   config: GenerateContentParameters['config'];
-  schema: z.ZodType<T, z.ZodTypeDef, unknown>;
+  schema: ZodType<T>;
   normalize?: (value: unknown) => unknown;
   invalidResponseMessage: string;
   requestErrorMessage: string;

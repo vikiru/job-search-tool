@@ -3,7 +3,7 @@ const sectionDatePattern = /(?<=[A-Za-z)])(?=\d{2}\/\d{4}\b)/g;
 const locationPattern = /(?<=[a-z])(?=[A-Z][a-z]+,\s*[A-Z]{2}\b)/g;
 
 function splitAttachedTokens(line: string): string {
-  return line.replace(locationPattern, ' ').replace(sectionDatePattern, ' ');
+  return line.replaceAll(locationPattern, ' ').replaceAll(sectionDatePattern, ' ');
 }
 
 function normalizeLine(line: string): string {

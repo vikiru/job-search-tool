@@ -27,8 +27,11 @@ export const applicationsSearchSchema = z.object({
   interest: interestRatingSchema.or(z.literal('ALL')).default('ALL'),
   sort: applicationSortKeySchema.default('applicationDate'),
   direction: applicationSortDirectionSchema.default('desc'),
-  page: z.coerce.number().int().min(1).catch(1),
-  pageSize: z.union([z.literal(5), z.literal(10), z.literal(25)]).catch(10),
+  page: z.coerce.number().int().min(1).catch(1).default(1),
+  pageSize: z
+    .union([z.literal(5), z.literal(10), z.literal(25)])
+    .catch(10)
+    .default(10),
   view: applicationViewSchema.default('table'),
 });
 

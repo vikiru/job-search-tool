@@ -21,7 +21,7 @@ function CardHeader({ className, ...props }: ComponentProps<'div'>) {
     <div
       data-slot="card-header"
       className={cn(
-        'flex flex-col gap-1.5 px-(--card-spacing) group-data-[size=sm]/card:gap-1 [.border-b_+_&]:pt-0',
+        'flex flex-col gap-1.5 px-(--card-spacing) group-data-[size=sm]/card:gap-1 [.border-b+&]:pt-0',
         className,
       )}
       {...props}
