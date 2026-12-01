@@ -180,8 +180,7 @@ skills-lock.json
 .claude
 .continue
 .trae
-.cline 
-.agent
+.cline
 .amazonq
 .augment
 .clinerules
@@ -195,3 +194,4 @@ skills-lock.json
 .iflow
 .qoder
 .roo
+.zvec-grep
