@@ -1,22 +1,30 @@
-commit-msg:
-  jobs:
-    - name: Validate commit message with commitlint
-      run: pnpm exec commitlint --edit $1
-
 pre-commit:
   parallel: false
   jobs:
-    - name: Format staged files with oxfmt
+    - name: Format staged frontend files
       glob: '*.{js,mjs,cjs,ts,jsx,tsx,json,css}'
-      run: pnpm format {staged_files}
+      run: 'pnpm format {staged_files}'
       stage_fixed: true
 
-    - name: Lint staged files with oxlint
+    - name: Validate frontend files
       glob: '*.{js,mjs,cjs,ts,jsx,tsx}'
-      run: pnpm lint {staged_files}
+      run: 'pnpm exec oxlint {staged_files}'
+
+commit-msg:
+  jobs:
+    - name: Validate commit message
+      run: pnpm exec commitlint --edit $1
 
 pre-push:
   parallel: false
   jobs:
-    - name: TypeScript 7 verification
-      run: pnpm typecheck
+    - name: Frontend lint and type verification
+      glob:
+        - '**/*.{ts,tsx,js,jsx,mjs,cjs}'
+        - '*.{ts,tsx,js,jsx,mjs,cjs}'
+        - 'tsconfig.json'
+        - '.oxlintrc.json'
+        - 'package.json'
+        - 'pnpm-lock.yaml'
+        - 'pnpm-workspace.yaml'
+      run: 'pnpm lint:typecheck'
