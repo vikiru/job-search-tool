@@ -99,7 +99,6 @@ web_modules/
 dist
 .output
 .vinxi
-src/routeTree.gen.ts
 drizzle/
 !drizzle/
 !drizzle/*.sql

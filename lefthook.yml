@@ -3,11 +3,13 @@ pre-commit:
   jobs:
     - name: Format staged frontend files
       glob: '*.{js,mjs,cjs,ts,jsx,tsx,json,css}'
+      exclude: 'src/routeTree.gen.ts'
       run: 'pnpm format {staged_files}'
       stage_fixed: true
 
     - name: Validate frontend files
       glob: '*.{js,mjs,cjs,ts,jsx,tsx}'
+      exclude: 'src/routeTree.gen.ts'
       run: 'pnpm exec oxlint {staged_files}'
 
 commit-msg:
